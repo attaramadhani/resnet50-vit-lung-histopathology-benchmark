@@ -13,31 +13,37 @@ Official **v2.1.2** open-science replication package (Revision R1 + complete **v
 
 ---
 
-## Script → Manuscript Table & Figure Mapping
+## Script, Config & Output → Final Manuscript Mapping
 
-| Script | Purpose | Manuscript Output(s) |
+> **Note on Legacy Filenames:** In `figures/` and `figures_rev1/`, original baseline filenames (`fig4_compute_profile.png`, `fig5_xai_faithfulness.png`, `fig6_xai_gallery_rev1.png`, `fig7_lunghist700_confusion_matrices.png`, `fig8_lunghist700_roc_curves.png`) are kept for backward compatibility with `v2.0.0`. The table below maps every tracked script, config, and output directory to the **final revised manuscript numbering (Tables 1–5, Figs. 1–6, and Supplementary Tables S1–S10 / Figs. S1–S4)**.
+
+| Script / Config | Purpose | Final Manuscript Table / Figure & Output(s) |
 | :--- | :--- | :--- |
-| [`src/train_scenarios.py`](src/train_scenarios.py) | 14-scenario LC25000 5-fold CV & 3,000-image soft-voting test | **Table 2, Table 3 (rows 1–14), Fig. 2, Fig. 3, Fig. S1** |
-| [`src/exp_stats_paired.py`](src/exp_stats_paired.py) | Paired & Nadeau–Bengio corrected resampled *t*-tests | **Section 4.1, Section 4.2** |
-| [`src/exp4_duplicate_audit.py`](src/exp4_duplicate_audit.py) | Rotation-invariant dihedral ResNet50 + ORB/RANSAC duplicate audit | **Section 3.2, Section 4.1 (1,779 groups)** |
-| [`src/train_clean_grouped.py`](src/train_clean_grouped.py) | Group-aware re-training of S1 & S6 (`G1–G2`) | **Table 3 (rows G1–G2)** |
-| [`src/exp3_compute_benchmark.py`](src/exp3_compute_benchmark.py) | GPU-only throughput/latency/VRAM & wall-clock log summary | **Table 4, Fig. 4** |
-| [`src/exp2_faithfulness.py`](src/exp2_faithfulness.py) | Grad-CAM & Attention Rollout deletion/insertion AUC (`K=10/20`, 3 baselines) | **Table 5, Fig. 5** |
-| [`src/exp1_zeroshot_ensemble.py`](src/exp1_zeroshot_ensemble.py) | Zero-shot 5-fold ensemble test on LungHist700 (`N=691`) | **Table 6 (Zero-shot), Fig. 7a–b** |
-| [`src/exp7_lunghist_finetune.py`](src/exp7_lunghist_finetune.py) | Patient-grouped & image-level LungHist700 5-fold CV (inner val, patience 8) | **Table 6 (Fine-tuned & Image-level), Fig. 7c–e, Fig. 8** |
-| [`src/lunghist_stats.py`](src/lunghist_stats.py) | Durkalski clustered McNemar + Holm correction on LungHist700 | **Section 4.5** |
-| [`src/verify_vit_checkpoint.py`](src/verify_vit_checkpoint.py) | Pretrained weight equivalence (`timm` vs `WinKawaks/vit-small-patch16-224`) | **Section 3.3** |
-| [`scripts/generate_manuscript_figures.py`](scripts/generate_manuscript_figures.py) | Reproduces 300 DPI plots from `logs_and_metrics/` | **Figs. 2, 3, 4, 5, 7, 8, Fig. S1** |
-| [`scripts/generate_xai_visual_gallery_v2.py`](scripts/generate_xai_visual_gallery_v2.py) | 6 test-image XAI gallery (first 2/class from `exp2_images.csv`) | **Fig. 6** |
-| [`scripts/wp01_shortcut_lc25000.py`](scripts/wp01_shortcut_lc25000.py) | LC25000 shallow-feature shortcut test (6 feature sets × 2 classifiers) | **Section 5.4, Revision WP01 ([`results_rev1/WP01/`](results_rev1/WP01/))** |
-| [`scripts/wp01b_shortcut_lunghist700.py`](scripts/wp01b_shortcut_lunghist700.py) | LungHist700 negative-control shortcut test (patient-grouped 5-fold CV, `n=691`) | **Section 5.4, Revision WP01b ([`results_rev1/WP01b/`](results_rev1/WP01b/))** |
-| [`scripts/wp02_audit_validation.py`](scripts/wp02_audit_validation.py) | Synthetic sibling validation & sensitivity grid for Exp 4 audit | **Revision WP02 ([`results_rev1/WP02/`](results_rev1/WP02/))** |
-| [`runpod_rev1/02_run_wp03_wp05.sh`](runpod_rev1/02_run_wp03_wp05.sh) | Matched-recipe (`AdamW`, `wd=0.05`, `warmup=5+cosine`, `freeze=0`) & G1/G2 OOF export | **Revision WP03 & WP05 ([`results_rev1/WP03/`](results_rev1/WP03/), [`WP05/`](results_rev1/WP05/))** |
-| [`runpod_rev1/03_run_wp04a_multiseed.sh`](runpod_rev1/03_run_wp04a_multiseed.sh) | Multi-seed replication (`seeds 1, 2`) across S1–S14 & G1–G2 | **Revision WP04a ([`results_rev1/WP04a/`](results_rev1/WP04a/))** |
-| [`runpod_rev1/04_run_wp04b_lr_sweep.sh`](runpod_rev1/04_run_wp04b_lr_sweep.sh), [`05_run_wp04c_warmup_cosine.sh`](runpod_rev1/05_run_wp04c_warmup_cosine.sh) | 7-point LR sweep (`seed 42`, SGDM `m=0.9`) & Warmup+Cosine ablation | **Revision WP04b & WP04c ([`results_rev1/WP04b/`](results_rev1/WP04b/), [`WP04c/`](results_rev1/WP04c/))** |
-| [`scripts/wp06a_stain_norm_zeroshot.py`](scripts/wp06a_stain_norm_zeroshot.py), [`wp06d`](scripts/wp06d_foundation_linear_probe.py), [`wp06e`](scripts/wp06e_stronger_protocol.py), [`wp06f`](scripts/wp06f_domain_shift.py) | LungHist700 stain norm zero-shot, HED jitter, LC25000-init ViT, Phikon/CTransPath linear probe, tiling 512 + orig 80/10/10, & domain shift | **Revision WP06 ([`results_rev1/WP06/`](results_rev1/WP06/))** |
-| [`scripts/wp07_xai_lightweight.py`](scripts/wp07_xai_lightweight.py) | Adebayo cascading randomization (`WP07-c`), spatially-matched Gaussian random baseline (`WP07-a`), per-class median/IQR (`WP07-d`) | **Revision WP07 ([`results_rev1/WP07/`](results_rev1/WP07/))** |
-| [`scripts/wp05_wp06_bootstrap_stats.py`](scripts/wp05_wp06_bootstrap_stats.py) | Wilson 95% CI, 2,000× cluster-bootstrap CI, ECE (15-bin), Brier, per-class sens/spec | **[`results_rev1/Statistik_CI_Kalibrasi_SensSpec.csv`](results_rev1/Statistik_CI_Kalibrasi_SensSpec.csv)** |
+| [`data_splits/*.csv`](data_splits/) | Deterministic split manifests (`lc25000_*`, `exp4_*`, `lunghist700.csv`, `folds_patient.csv`) | **Table 1, Supplementary Table S4** |
+| [`configs/*.yaml`](configs/) (`16` YAMLs) | Scenario hyperparameters for **S1–S14** (`resnet50_*.yaml`, `vit_s_*.yaml`) & **G1–G2** (`clean_*.yaml`) | **Table 2 (rows 1–14, G1–G2)** |
+| [`src/train_scenarios.py`](src/train_scenarios.py), [`src/train_main_folds.py`](src/train_main_folds.py), [`src/exp5_train_sgdm.py`](src/exp5_train_sgdm.py) | 14-scenario LC25000 5-fold CV & 3,000-image soft-voting test | **Table 2 (rows 1–14), Fig. 2, Fig. 3, Supp. Fig. S1** ([`logs_and_metrics/runs/`](logs_and_metrics/runs/)) |
+| [`src/exp_stats_paired.py`](src/exp_stats_paired.py) | Paired & Nadeau–Bengio corrected resampled *t*-tests across fold scenarios | **Section 4.2** ([`paired_stats.csv`](logs_and_metrics/paired_stats.csv)) |
+| [`src/exp4_duplicate_audit.py`](src/exp4_duplicate_audit.py), [`src/train_clean_grouped.py`](src/train_clean_grouped.py) | Dihedral ResNet50 + ORB/RANSAC audit (`1,779` groups) & group-aware **G1–G2** re-runs | **Section 3.2, Section 4.1, Table 2 (rows G1–G2)** ([`logs_and_metrics/exp4/`](logs_and_metrics/exp4/)) |
+| [`scripts/wp02_audit_validation.py`](scripts/wp02_audit_validation.py), [`runpod_rev1/01_run_wp02.sh`](runpod_rev1/01_run_wp02.sh) | Synthetic sibling validation (150 families, 1,500 images) & 64-config grid | **Section 3.2, Section 4.1, Supp. Table S2** ([`results_rev1/WP02/`](results_rev1/WP02/)) |
+| [`runpod_rev1/02_run_wp03_wp05.sh`](runpod_rev1/02_run_wp03_wp05.sh), [`scripts/wp05_export_old_g1_g2_preds.py`](scripts/wp05_export_old_g1_g2_preds.py) | Matched-recipe 3-seed benchmark (`AdamW`, `wd=0.05`, `warmup=5+cosine`, `freeze=0`) & **G1/G2** OOF exports | **Table 3, Supp. Table S6** ([`results_rev1/WP03/`](results_rev1/WP03/), [`WP05/`](results_rev1/WP05/)) |
+| [`runpod_rev1/03_run_wp04a_multiseed.sh`](runpod_rev1/03_run_wp04a_multiseed.sh), [`04_run_wp04b_lr_sweep.sh`](runpod_rev1/04_run_wp04b_lr_sweep.sh), [`05_run_wp04c_warmup_cosine.sh`](runpod_rev1/05_run_wp04c_warmup_cosine.sh) | Multi-seed replication (`seeds 1, 2`), 7-point LR sweep (SGDM `m=0.9`), & Warmup+Cosine ablation | **Fig. 4, Supp. Tables S8 & S10** ([`results_rev1/WP04a/`](results_rev1/WP04a/), [`WP04b/`](results_rev1/WP04b/), [`WP04c/`](results_rev1/WP04c/), [`fig_r1_wp04b_lr_sweep.png`](figures_rev1/fig_r1_wp04b_lr_sweep.png)) |
+| [`scripts/wp01_shortcut_lc25000.py`](scripts/wp01_shortcut_lc25000.py) | LC25000 shallow-feature shortcut test (6 hand-crafted sets × LR/RF on both splits) | **Section 4.4, Table 4, Supp. Table S7** ([`results_rev1/WP01/`](results_rev1/WP01/)) |
+| [`scripts/wp01b_shortcut_lunghist700.py`](scripts/wp01b_shortcut_lunghist700.py) | LungHist700 negative-control shortcut test (`folds_patient.csv`, `n=691`) | **Section 4.4, Section 5.4, Supp. Table S7** ([`results_rev1/WP01b/`](results_rev1/WP01b/)) |
+| [`src/exp3_compute_benchmark.py`](src/exp3_compute_benchmark.py) | GPU-only throughput/latency/VRAM & wall-clock training time summary | **Section 4.5, Supp. Table S1, Supp. Fig. S2** ([`exp3_resnet50.json`](logs_and_metrics/exp3_resnet50.json), [`results_rev1/COMPUTE/`](results_rev1/COMPUTE/), [`fig4_compute_profile.png`](figures_rev1/fig4_compute_profile.png)) |
+| [`src/exp2_faithfulness.py`](src/exp2_faithfulness.py), [`scripts/wp07_xai_lightweight.py`](scripts/wp07_xai_lightweight.py) | Deletion/insertion AUC (`K=10/20`, 3 baselines), Adebayo cascading randomization, matched Gaussian random baseline, & median/IQR | **Section 4.6, Supp. Section S5, Supp. Table S5, Supp. Figs. S3–S4** ([`exp2_faithfulness/`](logs_and_metrics/exp2_faithfulness/), [`results_rev1/WP07/`](results_rev1/WP07/), [`fig5_xai_faithfulness.png`](figures_rev1/fig5_xai_faithfulness.png)) |
+| [`scripts/generate_xai_visual_gallery_v2.py`](scripts/generate_xai_visual_gallery_v2.py) | 6 test-image XAI gallery (`exp2_images.csv`, single-line Col 4 header) | **Supp. Section S5** ([`fig6_xai_gallery_rev1.png`](figures_rev1/fig6_xai_gallery_rev1.png), [`results_rev1/FIG6/`](results_rev1/FIG6/)) |
+| [`src/exp1_zeroshot_ensemble.py`](src/exp1_zeroshot_ensemble.py), [`src/exp7_lunghist_finetune.py`](src/exp7_lunghist_finetune.py), [`src/lunghist_stats.py`](src/lunghist_stats.py) | LungHist700 zero-shot (un-cropped & centre-cropped `<=768 px`), patient-grouped 5-fold FT, image-level ablation, & Durkalski clustered McNemar | **Table 5, Fig. 5, Fig. 6, Supp. Table S6** ([`logs_and_metrics/lunghist700/`](logs_and_metrics/lunghist700/), [`fig7_lunghist700_confusion_matrices.png`](figures_rev1/fig7_lunghist700_confusion_matrices.png), [`fig8_lunghist700_roc_curves.png`](figures_rev1/fig8_lunghist700_roc_curves.png)) |
+| [`scripts/wp06a_stain_norm_zeroshot.py`](scripts/wp06a_stain_norm_zeroshot.py), [`runpod_rev1/06_run_wp06_lunghist.sh`](runpod_rev1/06_run_wp06_lunghist.sh), [`scripts/wp06d_foundation_linear_probe.py`](scripts/wp06d_foundation_linear_probe.py), [`wp06e`](scripts/wp06e_stronger_protocol.py), [`wp06f`](scripts/wp06f_domain_shift.py) | Macenko/Reinhard zero-shot, HED jitter, LC25000-init ViT, Phikon/CTransPath probes, 512 tiling & orig 80/10/10, & FID/MMD² shift | **Table 5, Supp. Tables S3 & S6** ([`results_rev1/WP06/`](results_rev1/WP06/), [`fig_r1_wp06_lunghist700.png`](figures_rev1/fig_r1_wp06_lunghist700.png)) |
+| [`scripts/wp05_wp06_bootstrap_stats.py`](scripts/wp05_wp06_bootstrap_stats.py) | Wilson 95% CI, cluster-bootstrap CI, ECE (15-bin), Brier, per-class sens/spec | **Tables 3 & 5, Supp. Table S6** ([`Statistik_CI_Kalibrasi_SensSpec.csv`](results_rev1/Statistik_CI_Kalibrasi_SensSpec.csv)) |
+| [`scripts/generate_manuscript_figures.py`](scripts/generate_manuscript_figures.py) | Reproduces 300 DPI plots from `logs_and_metrics/` into `figures_rev1/` | **Figs. 2, 3, 5, 6, Supp. Figs. S1–S3** ([`figures_rev1/`](figures_rev1/)) |
+| [`src/common.py`](src/common.py), [`src/prepare_cache_256.py`](src/prepare_cache_256.py), [`src/download_lunghist700.py`](src/download_lunghist700.py), [`src/verify_vit_checkpoint.py`](src/verify_vit_checkpoint.py), [`src/package_results.py`](src/package_results.py), [`src/sync_results_aliases.py`](src/sync_results_aliases.py) | Model builders, 256 px caching, Figshare fetcher, ViT equivalence check (`vit_checkpoint_check.json`), & result packaging | **Sections 3.1, 3.3, 3.4, 3.8** ([`vit_checkpoint_check.json`](logs_and_metrics/vit_checkpoint_check.json), [`tables_for_manuscript.md`](logs_and_metrics/tables_for_manuscript.md)) |
+| [`run_all.sh`](run_all.sh), [`runpod_rev1/run_master_rev1.sh`](runpod_rev1/run_master_rev1.sh) | End-to-end orchestration (`v2.0.0` baseline & Revision R1 Paket C) | **All main & supplementary results** ([`run_all.log`](logs_and_metrics/run_all.log), [`results_rev1/logs/`](results_rev1/logs/)) |
+
+### Scenario Configuration Index (`configs/*.yaml` → Table 2)
+
+- **Main & Adaptive (`S1–S4`, `S6–S9`):** [`resnet50_main.yaml`](configs/resnet50_main.yaml) (S1), [`resnet50_rmsprop.yaml`](configs/resnet50_rmsprop.yaml) (S2), [`resnet50_lr_1e3.yaml`](configs/resnet50_lr_1e3.yaml) (S3), [`resnet50_lr_1e5.yaml`](configs/resnet50_lr_1e5.yaml) (S4), [`vit_s_main.yaml`](configs/vit_s_main.yaml) (S6), [`vit_s_rmsprop.yaml`](configs/vit_s_rmsprop.yaml) (S7), [`vit_s_lr_1e3.yaml`](configs/vit_s_lr_1e3.yaml) (S8), [`vit_s_lr_1e5.yaml`](configs/vit_s_lr_1e5.yaml) (S9)
+- **SGD & Momentum (`S5`, `S10–S14`):** [`resnet50_sgd.yaml`](configs/resnet50_sgd.yaml) (S5), [`vit_s_sgd.yaml`](configs/vit_s_sgd.yaml) (S10), [`resnet50_sgdm.yaml`](configs/resnet50_sgdm.yaml) (S11), [`vit_s_sgdm.yaml`](configs/vit_s_sgdm.yaml) (S12), [`resnet50_sgdm_lr_1e3.yaml`](configs/resnet50_sgdm_lr_1e3.yaml) (S13), [`vit_s_sgdm_lr_1e3.yaml`](configs/vit_s_sgdm_lr_1e3.yaml) (S14)
+- **Group-Aware Re-runs (`G1–G2`):** [`clean_resnet50.yaml`](configs/clean_resnet50.yaml) (G1), [`clean_vit_s16.yaml`](configs/clean_vit_s16.yaml) (G2)
 
 ---
 
@@ -101,13 +107,13 @@ Official **v2.1.2** open-science replication package (Revision R1 + complete **v
   - [`WP06/`](results_rev1/WP06/) — LungHist700: `wp06a–wp06f` (Phikon, CTransPath, tiling, 80/10/10, FID/MMD)
   - [`WP07/`](results_rev1/WP07/) — Lightweight XAI: Adebayo randomization, spatial-matched random, median/IQR
   - [`COMPUTE/`](results_rev1/COMPUTE/) — Single-session GPU compute profiling (ResNet50, ViT frozen, ViT unfrozen)
-  - [`FIG6/`](results_rev1/FIG6/) — Updated `Fig. 6` (`ViT-S/16 rollout map`)
+  - [`FIG6/`](results_rev1/FIG6/) — Revised XAI visual gallery (`fig6_xai_gallery_rev1.png`, `'ViT-S/16 rollout map'` — Supp. Section S5)
   - [`logs/`](results_rev1/logs/) — Complete terminal execution logs
   - [`Statistik_CI_Kalibrasi_SensSpec.csv`](results_rev1/Statistik_CI_Kalibrasi_SensSpec.csv) — Cluster-bootstrap CIs, ECE, Brier, per-class sens/spec
   - [`COMPLETENESS_AUDIT.txt`](results_rev1/COMPLETENESS_AUDIT.txt), [`MANIFEST_SHA256.txt`](results_rev1/MANIFEST_SHA256.txt), [`environment_rev1.txt`](results_rev1/environment_rev1.txt), [`scripts_sha256_rev1.txt`](results_rev1/scripts_sha256_rev1.txt)
-- [`runpod_rev1/`](runpod_rev1/) — Reproducible Revision R1 orchestration & verification scripts ([`RUNPOD_SETUP_AND_SYNC_GUIDE.md`](runpod_rev1/RUNPOD_SETUP_AND_SYNC_GUIDE.md), [`run_master_rev1.sh`](runpod_rev1/run_master_rev1.sh))
+- [`runpod_rev1/`](runpod_rev1/) — Reproducible Revision R1 orchestration & verification scripts ([`RUNPOD_SETUP_AND_SYNC_GUIDE.md`](runpod_rev1/RUNPOD_SETUP_AND_SYNC_GUIDE.md), [`00_setup_runpod.sh`](runpod_rev1/00_setup_runpod.sh), [`preflight_check.py`](runpod_rev1/preflight_check.py), [`run_master_rev1.sh`](runpod_rev1/run_master_rev1.sh), [`package_rev1.py`](runpod_rev1/package_rev1.py))
 - [`logs_and_metrics/`](logs_and_metrics/) — Raw experimental logs & compiled tables (`v2.0.0/v2.0.1`)
-  - [`tables_for_manuscript.md`](logs_and_metrics/tables_for_manuscript.md) — Auto-compiled Tables 2–6 with file provenance
+  - [`tables_for_manuscript.md`](logs_and_metrics/tables_for_manuscript.md) — Auto-compiled `v2.0.0` summary tables with file provenance
   - [`environment.txt`](logs_and_metrics/environment.txt) — Software versions, NVIDIA RTX 4090 info, and SHA-256 checksums
   - [`vit_checkpoint_check.json`](logs_and_metrics/vit_checkpoint_check.json) — Verified `max_abs_diff = 2.24e-5`, `top1_agreement = 1.0`
   - [`run_all.log`](logs_and_metrics/run_all.log) — Complete RunPod execution log (`5,706` lines)
@@ -142,7 +148,7 @@ Official **v2.1.2** open-science replication package (Revision R1 + complete **v
 
 ## Summary of Main Empirical Results
 
-### LC25000 14 Scenarios + Group-Aware Re-runs (Table 3)
+### LC25000 14 Scenarios + Group-Aware Re-runs (Table 2)
 
 | No. | Scenario | Model | Optimizer & LR | 5-Fold CV Acc (%) | Held-out Test Acc (%) | Macro F1 |
 | :---: | :--- | :--- | :--- | :---: | :---: | :---: |
@@ -163,7 +169,7 @@ Official **v2.1.2** open-science replication package (Revision R1 + complete **v
 | G1 | `clean_resnet50` | ResNet50 | Adam `1e-4` (group-aware) | `98.93 ± 0.60` | `99.97` [99.8–100.0] | `0.9997` |
 | G2 | `clean_vit_s16` | ViT-S/16 | AdamW `1e-4` (group-aware) | `99.14 ± 0.43` | `99.93` [99.8–100.0] | `0.9993` |
 
-### LungHist700 External Validation (Table 6, N = 691 Images, 45 Patients)
+### LungHist700 External Validation (Table 5, N = 691 Images, 45 Patients)
 
 | Setting | Model | OOF Accuracy (%) [Cluster 95% CI] | Balanced Acc (%) | Macro F1 | Macro ROC-AUC |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -184,7 +190,7 @@ git clone https://github.com/attaramadhani/resnet50-vit-lung-histopathology-benc
 cd resnet50-vit-lung-histopathology-benchmark
 pip install -r requirements.txt
 
-# 1. Reproduce updated manuscript figures (Figs 2-5, 7-8, S1) into figures_rev1/:
+# 1. Reproduce main/supplementary figures (Figs. 2, 3, 5, 6 & Supp. Figs. S1-S2) into figures_rev1/:
 python scripts/generate_manuscript_figures.py --out-dir figures_rev1
 
 # 2. Recompute bootstrap CIs, calibration (ECE/Brier), and per-class sensitivity/specificity from results_rev1/:
