@@ -2,14 +2,14 @@
 
 [![Python](https://img.shields.io/badge/python-3.12.3-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.8.0%20%2B%20CUDA%2012.8-ee4c2c.svg)](https://pytorch.org/)
-[![Release](https://img.shields.io/badge/release-v2.1.2-success.svg)](https://github.com/attaramadhani/resnet50-vit-lung-histopathology-benchmark/releases/tag/v2.1.2)
+[![Release](https://img.shields.io/badge/release-v2.1.3-success.svg)](https://github.com/attaramadhani/resnet50-vit-lung-histopathology-benchmark/releases/tag/v2.1.3)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23271474.svg)](https://doi.org/10.5281/zenodo.23271474)
 [![Elsevier](https://img.shields.io/badge/Elsevier-CMPB_Update-orange.svg)](https://www.sciencedirect.com/journal/computer-methods-and-programs-in-biomedicine-update)
 
-Official **v2.1.2** open-science replication package (Revision R1 + complete **v2.0.0** baseline) for manuscript **CMPBUP-D-26-00450** submitted to Elsevier's *Computer Methods and Programs in Biomedicine Update* (CMPB Update).
+Official **v2.1.3** open-science replication package (Revision R1 + complete **v2.0.0** baseline) for manuscript **CMPBUP-D-26-00450** submitted to Elsevier's *Computer Methods and Programs in Biomedicine Update* (CMPB Update).
 
-> **Version Note (`v1.0.0` Superseded; `v2.0.0` Preserved):** Release `v1.0.0` (archived at git tag `v1.0.0`) is **superseded and obsolete**. **`v2.0.0` / `v2.0.1`** remain preserved untouched under `logs_and_metrics/` and `figures/`. **`v2.1.2`** builds on **`v2.1.0`/`v2.1.1`** with all Revision R1 experiments (including **WP01b** LungHist700 negative-control shortcut test), scripts, predictions, clickable documentation, and author ORCIDs under `results_rev1/`, `figures_rev1/`, and `runpod_rev1/`. See [`CHANGELOG.md`](CHANGELOG.md) for full details.
+> **Version Note (`v1.0.0` Superseded; `v2.0.0` Preserved):** Release `v1.0.0` (archived at git tag `v1.0.0`) is **superseded and obsolete**. **`v2.0.0` / `v2.0.1`** remain preserved untouched under `logs_and_metrics/` and `figures/`. **`v2.1.3`** builds on **`v2.1.0`–`v2.1.2`** with final manuscript numbering (`Tables 1–5`, `Figs. 1–6`, `Supp. Tables S1–S10` / `Figs. S1–S4`), 5,000-resample cluster-bootstrap CIs for `WP01`, zero-shot centre-crop `Table 5` / `Table S6` summary CSV, `WP01b` LungHist700 negative-control shortcut test, clickable documentation, and author ORCIDs under `results_rev1/`, `figures_rev1/`, and `runpod_rev1/`. See [`CHANGELOG.md`](CHANGELOG.md) for full details.
 
 ---
 
@@ -87,8 +87,8 @@ Official **v2.1.2** open-science replication package (Revision R1 + complete **v
   - [`exp_stats_paired.py`](src/exp_stats_paired.py) & [`lunghist_stats.py`](src/lunghist_stats.py) — Nadeau–Bengio *t*-tests & Durkalski clustered McNemar + Holm correction
   - [`package_results.py`](src/package_results.py) & [`sync_results_aliases.py`](src/sync_results_aliases.py) — Result aggregation & path alias sync utilities
 - [`scripts/`](scripts/) — Publication figure generators & Revision R1 experiments (`12` scripts)
-  - [`generate_manuscript_figures.py`](scripts/generate_manuscript_figures.py) — Reproduces Figs. 2–5, 7–8, S1
-  - [`generate_xai_visual_gallery_v2.py`](scripts/generate_xai_visual_gallery_v2.py) — Generates updated Fig. 6 XAI visual gallery
+  - [`generate_manuscript_figures.py`](scripts/generate_manuscript_figures.py) — Reproduces Figs. 2, 3, 5, 6, Supp. Figs. S1–S3
+  - [`generate_xai_visual_gallery_v2.py`](scripts/generate_xai_visual_gallery_v2.py) — Generates revised XAI visual gallery (Supp. Section S5)
   - [`wp01_shortcut_lc25000.py`](scripts/wp01_shortcut_lc25000.py) — Shallow-feature shortcut test on LC25000
   - [`wp01b_shortcut_lunghist700.py`](scripts/wp01b_shortcut_lunghist700.py) — Negative-control shallow-feature shortcut test on LungHist700
   - [`wp02_audit_validation.py`](scripts/wp02_audit_validation.py) — Near-duplicate audit validation & sensitivity grid
@@ -96,15 +96,15 @@ Official **v2.1.2** open-science replication package (Revision R1 + complete **v
   - [`wp06a_stain_norm_zeroshot.py`](scripts/wp06a_stain_norm_zeroshot.py), [`wp06d_foundation_linear_probe.py`](scripts/wp06d_foundation_linear_probe.py), [`wp06e_stronger_protocol.py`](scripts/wp06e_stronger_protocol.py), [`wp06f_domain_shift.py`](scripts/wp06f_domain_shift.py) — LungHist700 robustness, foundation probes, & domain shift
   - [`wp07_xai_lightweight.py`](scripts/wp07_xai_lightweight.py) — Lightweight XAI sanity checks (Adebayo randomization, matched random, median/IQR)
 - [`figures/`](figures/) — Original `v2.0.0/v2.0.1` manuscript figures (`Figs 2–8` & `Fig. S1`, preserved untouched)
-- [`figures_rev1/`](figures_rev1/) — Revision R1 updated figures (`Fig. 2, 6, 7, 8` fixes + `WP04b` LR sweep & `WP06` plots)
+- [`figures_rev1/`](figures_rev1/) — Revision R1 updated figures (Figs. 2, 3, 5, 6, Supp. Figs. S1–S3, `WP04b` LR sweep & `WP06` plots)
 - [`results_rev1/`](results_rev1/) — Complete Revision R1 logs, configs, metrics, & per-image CSV predictions
-  - [`WP01/`](results_rev1/WP01/) — LC25000 shallow color/thumbnail shortcut tests
+  - [`WP01/`](results_rev1/WP01/) — LC25000 shallow color/thumbnail shortcut tests + 5,000-resample cluster CIs ([`wp01_group_aware_cluster_boot_5000.csv`](results_rev1/WP01/wp01_group_aware_cluster_boot_5000.csv))
   - [`WP01b/`](results_rev1/WP01b/) — LungHist700 negative-control shortcut test ([`wp01b_results.md`](results_rev1/WP01b/wp01b_results.md), [`wp01b_results.csv`](results_rev1/WP01b/wp01b_results.csv), [`wp01b_terminal.log`](results_rev1/WP01b/wp01b_terminal.log))
   - [`WP02/`](results_rev1/WP02/) — Near-duplicate audit grid (`64` configs, `150` synthetic families)
   - [`WP03/`](results_rev1/WP03/) — Matched-recipe 3-seed comparison (image-level vs group-aware, `72` pred CSVs)
   - [`WP04a/`](results_rev1/WP04a/), [`WP04b/`](results_rev1/WP04b/), [`WP04c/`](results_rev1/WP04c/) — Multi-seed `S1–S14/G1–G2`, 7-point LR sweep (SGDM `m=0.9`), Warmup+Cosine
   - [`WP05/`](results_rev1/WP05/) — Clean baseline `G1/G2` 5-fold + ensemble predictions ([`exp4_grouped_split.csv`](data_splits/exp4_grouped_split.csv))
-  - [`WP06/`](results_rev1/WP06/) — LungHist700: `wp06a–wp06f` (Phikon, CTransPath, tiling, 80/10/10, FID/MMD)
+  - [`WP06/`](results_rev1/WP06/) — LungHist700: `wp06a–wp06f` (Phikon, CTransPath, tiling, 80/10/10, FID/MMD) + zero-shot centre-crop/S6 summary ([`exp1_zeroshot_summary_and_s6.csv`](results_rev1/WP06/wp06a/exp1_zeroshot_summary_and_s6.csv))
   - [`WP07/`](results_rev1/WP07/) — Lightweight XAI: Adebayo randomization, spatial-matched random, median/IQR
   - [`COMPUTE/`](results_rev1/COMPUTE/) — Single-session GPU compute profiling (ResNet50, ViT frozen, ViT unfrozen)
   - [`FIG6/`](results_rev1/FIG6/) — Revised XAI visual gallery (`fig6_xai_gallery_rev1.png`, `'ViT-S/16 rollout map'` — Supp. Section S5)
